@@ -626,5 +626,33 @@
   "Killer Mike": "Run the Jewels",
   "Dinosaur Jr.": "J Mascis",
   "The B-52's": "The B-52's"
+ },
+ "emojiExtra": {
+  "1": {
+   "Ted Leo": "🦁",
+   "Blind Melon": "🍉",
+   "Four Tet": "4️⃣",
+   "Mountain Goats": "🐐"
+  },
+  "2": {
+   "Saul Williams": "⚖️",
+   "Kevin Ayers": "🍄",
+   "Boukman Eksperyans": "📚",
+   "The Reigning Monarchs": "🦁"
+  },
+  "3": {
+   "Alex G": "𝐆",
+   "Grace Potter": "⚱️",
+   "Joanna Newsom": "𓏢",
+   "Speedy Ortiz": "⚡",
+   "The Donnas": "🌴",
+   "Shintaro Sakamoto": "🇯🇵"
+  },
+  "4": {
+   "Amyl and the Sniffers": "🇦🇺",
+   "Anri": "🌆",
+   "Cate Le Bon": "🍬",
+   "Mclusky": "🥇"
+  }
  }
 }

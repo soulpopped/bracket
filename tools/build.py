@@ -177,7 +177,7 @@ def build_year(year):
             for j, n in enumerate(names):
                 i = look(n)
                 a = {'name': n, 'owner': own.get(norm(n)) or (own.get(norm(raw)) if len(names) == 1 else None),
-                     'seed': i['seed'] if i else None, 'emoji': i['emoji'] if i else '', 'region': i['region'] if i else None}
+                     'seed': i['seed'] if i else None, 'emoji': (i['emoji'] if i else '') or X.get('emojiExtra', {}).get(str(year), {}).get(n, ''), 'region': i['region'] if i else None}
                 if len(names) > 1 and len(pls) == len(names):
                     a['playlist'] = pls[j]
                 arts.append(a)
