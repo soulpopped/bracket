@@ -353,12 +353,14 @@ function drafterCards() {
     </a>`;
   }).join('')}</div>`;
 }
+// a matchup is live once its date comes or as soon as both playlists are posted
+function isLive(m) { return !decided(m) && !!m.date && (m.date <= today() || (m.sides.length > 1 && m.sides.every((s) => sidePls(s).length))); }
 function pageHome() {
   const cur = DATA.years[DATA.years.length - 1];
   const t = today();
   const ready = (m) => m.sides.every((s) => s.artists.some((a) => a.name));
-  const upcoming = cur.matches.filter((m) => !decided(m) && m.date && m.date > t && ready(m));
-  const pending = cur.matches.filter((m) => !decided(m) && m.date && m.date <= t && ready(m));
+  const upcoming = cur.matches.filter((m) => !decided(m) && m.date && !isLive(m) && ready(m));
+  const pending = cur.matches.filter((m) => isLive(m) && ready(m));
   const recent = cur.matches.filter(decided).slice(-5).reverse();
   const played = cur.matches.filter((m) => decided(m) && !(m.game > 1)).length;
   const total = 63 + cur.matches.filter((m) => m.round === 'PI' && !(m.game > 1)).length;
@@ -610,7 +612,7 @@ function pageMatch(id) {
     <span class="small muted">${ROUND_NAME[m.round]}${m.game ? ' · Game ' + m.game : ''}${regionName ? ' · ' + esc(regionName) : ''} · ${esc(d(m.date, true))}</span>
   </div>
   <section class="card">
-    ${two ? `<div class="vs">${sideBlock(m.sides[0], 0)}<div style="display:flex;flex-direction:column;align-items:center">${m.votes ? `<span class="score">${scoreFor(m, 0)}-${scoreFor(m, 1)}</span><span class="tiny muted">votes${m.stars ? ' ' + '*'.repeat(m.stars) : ''}</span>` : `<span class="small muted" style="text-align:center">${decided(m) ? '' : (m.date && m.date <= today() ? '<strong style="color:var(--ink)">Voting now</strong>' : 'Coming up ' + esc(d(m.date)))}</span>`}</div>${sideBlock(m.sides[1], 1)}</div>` : m.sides.map((s, i) => sideBlock(s, 0)).join('')}
+    ${two ? `<div class="vs">${sideBlock(m.sides[0], 0)}<div style="display:flex;flex-direction:column;align-items:center">${m.votes ? `<span class="score">${scoreFor(m, 0)}-${scoreFor(m, 1)}</span><span class="tiny muted">votes${m.stars ? ' ' + '*'.repeat(m.stars) : ''}</span>` : `<span class="small muted" style="text-align:center">${decided(m) ? '' : (m.date && isLive(m) ? '<strong style="color:var(--ink)">Voting now</strong>' : 'Coming up ' + esc(d(m.date)))}</span>`}</div>${sideBlock(m.sides[1], 1)}</div>` : m.sides.map((s, i) => sideBlock(s, 0)).join('')}
   </section>
   ${notes.length ? `<div class="note">${notes.join('')}</div>` : ''}
   ${series}
@@ -653,7 +655,7 @@ function plRow(m, si, pid, showArtist, hl) {
   const who = showArtist ? side.artists.map((a) => `${esc(a.emoji || '')} ${H(a.name)}`).join(' / ') : '';
   const sum = `<span class="mr-when"><a href="#/match/${m.id}">${showArtist ? 'Y' + m.year + ' ' : ''}${ROUND_NAME[m.round]}${m.game ? ' G' + m.game : ''}</a><span class="tiny muted">${esc(d(m.date))}</span></span>
     <span class="mr-opp">${showArtist ? `<strong>${who}</strong><br>` : ''}<span class="muted small">vs</span> ${opp.map((o) => o.artists.map((a) => (a.seed ? `<span class="muted small">(${a.seed})</span> ` : '') + artistLink(a)).join(' / ')).join(', ') || 'TBD'}</span>
-    <span class="mr-res ${r.res}">${esc(r.text || (decided(m) ? '' : (m.date && m.date <= today() ? 'Voting now' : 'Upcoming')))}</span>
+    <span class="mr-res ${r.res}">${esc(r.text || (decided(m) ? '' : (isLive(m) ? 'Voting now' : 'Upcoming')))}</span>
     <span class="mr-pl">${S ? `<span class="mr-name">“${H(S.n)}”</span><span class="tiny muted">${S.t.length} songs · ${mins(plMinutes(pid))}</span>` : (pid ? '<span class="tiny muted">Track list not loaded</span>' : '')}</span>
     <span class="mr-sp">${pid ? `<a class="sp-link" href="https://open.spotify.com/playlist/${pid}" target="_blank" rel="noopener">Spotify ↗</a>` : ''}</span>`;
   if (!S) return `<div class="mrow"><div class="mr-sum">${sum}<span class="mr-chev"></span></div></div>`;
