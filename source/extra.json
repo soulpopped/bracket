@@ -403,6 +403,18 @@
  "matchFix": {
   "4|Monday, November 9": {
    "stars": 0
+  },
+  "3|Monday, November 17": {
+   "tiebreak": [
+    8.05,
+    8.0
+   ]
+  },
+  "2|Thursday, February 27": {
+   "tiebreak": [
+    8.35,
+    8.325
+   ]
   }
  },
  "finalSeries": {
