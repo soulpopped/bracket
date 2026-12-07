@@ -211,3 +211,13 @@ details.songs-more > summary::-webkit-details-marker { display: none; }
 details.songs-more[open] .sm-hint { display: none; }
 details.songs-more[open] > summary { margin-bottom: 6px; }
 .mr-sp { justify-self: end; }
+
+/* schedule view */
+.sjump { margin: 0 0 12px; position: sticky; top: calc(var(--hdr, 56px) + 6px); z-index: 5; }
+.sjump .pill { cursor: pointer; font: inherit; }
+.sround { scroll-margin-top: calc(var(--hdr, 56px) + 56px); }
+.sgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.sitem { border: 1px solid var(--line2); border-radius: 10px; background: #fff; min-width: 0; }
+.sitem .row-link { border-top: 0; padding: 8px 10px; }
+.sitem.live { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
+.slabel { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 2px 0 8px; }
