@@ -221,3 +221,8 @@ details.songs-more[open] > summary { margin-bottom: 6px; }
 .sitem .row-link { border-top: 0; padding: 8px 10px; }
 .sitem.live { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink) inset; }
 .slabel { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 2px 0 8px; }
+.sitem.slot { background: #FBFAF6; border-style: dashed; }
+.sitem.slot .row-link:hover { background: transparent; }
+.maybe { font-style: italic; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.maybe .or { font-style: normal; color: var(--faint); font-size: .9em; }
+.mline .nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

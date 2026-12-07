@@ -390,6 +390,47 @@ def live_update(y, matches, regions):
             if r['round'] == rd and r.get('generated'):
                 apply_result(y, r, links)
         matches.sort(key=lambda r: (r['date'] or '9999', r.get('game', 0)))
+    # open slots: every bracket game from R2 on, with who could fill each side
+    by = {}
+    for r in matches:
+        k = game_key(r)
+        if k: by.setdefault(k, r)
+    def maybe(child_key):
+        c = by.get(child_key)
+        if c is None or c.get('winner') is not None:
+            return None
+        names = [a for sd in c['sides'] for a in sd['artists'] if a.get('name')]
+        if len(c['sides']) == 2 and all(any(a.get('name') for a in sd['artists']) for sd in c['sides']):
+            return {'from': c, 'artists': [dict(a) for a in names]}
+        return None
+    slots = []
+    for rd, n, regs in (('R2', 4, 4), ('S16', 2, 4), ('E8', 1, 4), ('F4', 1, 2), ('F', 1, 1)):
+        for ri in range(regs):
+            for g in range(n):
+                key = (rd, ri, g)
+                kids = children(key)
+                m = by.get(key)
+                if m is not None:
+                    present = {norm(a['name']) for sd in m['sides'] for a in sd['artists'] if a.get('name')}
+                    for sd in m['sides']:
+                        if any(a.get('name') for a in sd['artists']):
+                            continue
+                        for ck in kids:
+                            mb = maybe(ck)
+                            if mb and not any(norm(a['name']) in present for a in mb['artists']):
+                                sd['maybe'] = mb
+                                break
+                    continue
+                sides = []
+                for ck in kids:
+                    w = winners(by.get(ck))
+                    if w:
+                        sides.append({'artists': w})
+                    else:
+                        mb = maybe(ck)
+                        sides.append({'artists': [], 'maybe': mb} if mb else {'artists': []})
+                slots.append({'round': rd, 'region': ri if rd in ('R2', 'S16', 'E8') else None, 'sides': sides})
+    return slots
 LIVE_YEAR = 4
 
 years = []
@@ -405,8 +446,9 @@ for y in (1, 2, 3, 4):
                     for a in s['artists']:
                         if a['seed'] is None:
                             a['seed'] = known[0]['seed']; a['region'] = known[0]['region']
+    slots = []
     if y == LIVE_YEAR:
-        live_update(y, matches, regions)
+        slots = live_update(y, matches, regions)
     cnt = {}
     for r in matches:
         cnt[r['round']] = cnt.get(r['round'], 0) + 1
@@ -461,9 +503,19 @@ for y in (1, 2, 3, 4):
                 if not hit:
                     p['unused'] = True
                     unused.append({'name': nm, 'owner': draft['people'][i]})
+    def fix_maybe(sd):
+        mb = sd.get('maybe')
+        if mb:
+            sd['maybe'] = {'from': mb['from']['id'], 'artists': mb['artists']}
+    for r in matches:
+        for sd in r['sides']:
+            fix_maybe(sd)
+    for s in slots:
+        for sd in s['sides']:
+            fix_maybe(sd)
     yr = {'n': y, 'season': SEASON[y], 'regions': [{'name': g['name'], 'sub': g['sub']} for g in regions],
           'champion': champ, 'finalSeries': fs, 'note': X.get('notes', {}).get(str(y)),
-          'draft': draft, 'unused': unused, 'matches': matches}
+          'draft': draft, 'unused': unused, 'matches': matches, 'slots': slots}
     all_songs = {1: '24vfathFaSRamrcR68ygHW', 2: '5xpQ9VNglH05Om9kf7TneZ', 3: '4PDNo83q3A8zqSZi04V5QL', 4: '0HXYVJSc9uQD5jtZA94HYA'}
     yr['allSongs'] = all_songs[y]
     years.append(yr)

@@ -217,7 +217,7 @@ function sideLine(m, si, opts) {
   const wi = winnerIdx(m);
   const lost = wi !== null && wi !== si;
   const won = wi === si;
-  const names = s.artists.map((a) => a.name ? esc(a.name) : '<span class="faint">TBD</span>').join(' / ');
+  const names = !s.artists.some((a) => a.name) && s.maybe && m.round === 'R2' ? maybeText(s.maybe) : s.artists.map((a) => a.name ? esc(a.name) : '<span class="faint">TBD</span>').join(' / ');
   const seed = sideSeed(s);
   const v = opts && opts.showVotes && m.votes && m.sides.length === 2 ? `<span class="v num">${scoreFor(m, si)}</span>` : (opts && opts.right ? `<span class="v">${opts.right}</span>` : '');
   return `<span class="mline ${lost ? 'lose' : ''} ${won ? 'win' : ''}">${dot(lost ? null : sideOwner(s), 'sm')}<span class="seed">${seed || ''}</span><span class="nm">${names}</span>${v}</span>`;
@@ -520,17 +520,31 @@ function yearBracket(yr) {
     <div class="card"><h2>Play-in</h2>${pi.map((m) => matchCard(m, { kicker: d(m.date) })).join('') || '<span class="muted small">None</span>'}</div>
   </section>`;
 }
+function maybeText(mb) {
+  return `<span class="faint maybe" title="Winner of ${esc(mb.artists.map((a) => a.name).join(' vs '))}">${mb.artists.map((a) => esc(a.name)).join(' <span class="or">or</span> ')}</span>`;
+}
+function slotCard(yr, sl) {
+  const where = sl.region != null && yr.regions[sl.region] ? esc(yr.regions[sl.region].name) + ' · ' : '';
+  const blank = `${dot(null, 'sm')}<span class="seed"></span>`;
+  const line = (sd) => {
+    if (sd.artists && sd.artists.some((a) => a.name)) return `<span class="mline">${dot(sideOwner(sd), 'sm')}<span class="seed">${sideSeed(sd) || ''}</span><span class="nm">${sd.artists.map((a) => esc(a.name)).join(' / ')}</span></span>`;
+    if (sd.maybe && sl.round === 'R2') return `<span class="mline">${blank}<span class="nm">${maybeText(sd.maybe)}</span></span>`;
+    return `<span class="mline">${blank}<span class="nm"><span class="faint">TBD</span></span></span>`;
+  };
+  return `<div class="sitem slot"><div class="row-link" style="align-items:flex-start;cursor:default"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span class="tiny muted">${where}Date TBD</span>${sl.sides.map(line).join('')}</span></div></div>`;
+}
 function yearSchedule(yr) {
   const by = (r) => yr.matches.filter((m) => m.round === r);
-  const grid = (l) => `<div class="sgrid">${l.map((m) => `<div class="sitem${isLive(m) ? ' live' : ''}">${matchCard(m, { noDate: true, kicker: `${isLive(m) ? '<strong style="color:var(--ink)">Voting now</strong> · ' : ''}${d(m.date)}${m.note ? ' · ' + esc(m.note) : ''}` })}</div>`).join('')}</div>`;
-  const rounds = ROUNDS.filter((r) => r !== 'PI' && by(r).length);
+  const slotsOf = (r) => (yr.slots || []).filter((s) => s.round === r);
+  const grid = (l, sl) => `<div class="sgrid">${l.map((m) => `<div class="sitem${isLive(m) ? ' live' : ''}">${matchCard(m, { noDate: true, kicker: `${isLive(m) ? '<strong style="color:var(--ink)">Voting now</strong> · ' : ''}${d(m.date)}${m.note ? ' · ' + esc(m.note) : ''}` })}</div>`).join('')}${(sl || []).map((x) => slotCard(yr, x)).join('')}</div>`;
+  const rounds = ROUNDS.filter((r) => r !== 'PI' && (by(r).length || slotsOf(r).length));
   const pi = by('PI');
   const jump = `<div class="pills sjump" role="group" aria-label="Jump to round">${rounds.map((r) => `<button class="pill" type="button" onclick="document.getElementById('sch-${r}').scrollIntoView({behavior:'smooth',block:'start'})">${ROUND_NAME[r]}</button>`).join('')}</div>`;
   return `${jump}<section style="display:flex;flex-direction:column;gap:14px">${rounds.map((r) => {
     const l = by(r);
     const done = l.filter(decided).length;
     return `<div class="card sround" id="sch-${r}"><h2>${ROUND_NAME[r]} <span class="small muted" style="font-family:Inter;font-weight:500">${done} of ${Math.max(({ R1: 32, R2: 16, S16: 8, E8: 4, F4: 2, F: 1 })[r] || 0, l.length)} played</span></h2>
-      ${r === 'R1' && pi.length ? `<div class="slabel">Play-in</div>${grid(pi)}<div class="slabel" style="margin-top:14px">Round 1</div>` : ''}${grid(l)}</div>`;
+      ${r === 'R1' && pi.length ? `<div class="slabel">Play-in</div>${grid(pi)}<div class="slabel" style="margin-top:14px">Round 1</div>` : ''}${grid(l, slotsOf(r))}</div>`;
   }).join('')}</section>`;
 }
 function yearDrafters(yr) {
