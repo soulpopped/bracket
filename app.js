@@ -395,6 +395,7 @@ function pageHome() {
     <section class="card">
       <h2>Coming up</h2>
       ${later.map((m) => matchCard(m, { kicker: `${d(m.date)} · ${ROUND_NAME[m.round]}` })).join('') || '<p class="small muted" style="margin:0">Nothing else scheduled yet.</p>'}
+      <a class="small" href="#/year/${cur.n}?view=schedule" style="display:block;margin-top:10px;font-weight:600">Full Year ${cur.n} schedule →</a>
     </section>
   </div>
   <section style="display:flex;flex-direction:column;gap:8px">
