@@ -429,7 +429,24 @@ def live_update(y, matches, regions):
                     else:
                         mb = maybe(ck)
                         sides.append({'artists': [], 'maybe': mb} if mb else {'artists': []})
-                slots.append({'round': rd, 'region': ri if rd in ('R2', 'S16', 'E8') else None, 'sides': sides})
+                slots.append({'round': rd, 'region': ri if rd in ('R2', 'S16', 'E8') else None, 'sides': sides, '_key': key})
+    # give every open slot its date now: same rule as real games (a game takes the next
+    # open date in its round, in the order its first artist becomes known), using the
+    # feeder games' dates, which are all fixed by the time a round starts
+    sdate = {}
+    for rd in ('R2', 'S16', 'E8', 'F4', 'F'):
+        used = {r['date'] for r in matches if r['round'] == rd}
+        free = sorted(d for d in open_dates.get(rd, []) if d not in used)
+        todo = []
+        for s in slots:
+            if s['round'] != rd: continue
+            fd = [x for x in ((by[c]['date'] if c in by else sdate.get(c)) for c in children(s['_key'])) if x]
+            todo.append((min(fd) if fd else '9999', s['_key'], s))
+        for first, key, s in sorted(todo, key=lambda x: (x[0], x[1])):
+            s['date'] = free.pop(0) if free else None
+            sdate[key] = s['date']
+    for s in slots:
+        s.pop('_key', None)
     return slots
 LIVE_YEAR = 4
 

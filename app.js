@@ -531,12 +531,12 @@ function slotCard(yr, sl) {
     if (sd.maybe && sl.round === 'R2') return `<span class="mline">${blank}<span class="nm">${maybeText(sd.maybe)}</span></span>`;
     return `<span class="mline">${blank}<span class="nm"><span class="faint">TBD</span></span></span>`;
   };
-  return `<div class="sitem slot"><div class="row-link" style="align-items:flex-start;cursor:default"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span class="tiny muted">${where}Date TBD</span>${sl.sides.map(line).join('')}</span></div></div>`;
+  return `<div class="sitem slot"><div class="row-link" style="align-items:flex-start;cursor:default"><span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><span class="tiny muted">${[sl.date ? esc(d(sl.date)) : 'Date TBD', where.replace(/ · $/, '')].filter(Boolean).join(' · ')}</span>${sl.sides.map(line).join('')}</span></div></div>`;
 }
 function yearSchedule(yr) {
   const by = (r) => yr.matches.filter((m) => m.round === r);
   const slotsOf = (r) => (yr.slots || []).filter((s) => s.round === r);
-  const grid = (l, sl) => `<div class="sgrid">${l.map((m) => `<div class="sitem${isLive(m) ? ' live' : ''}">${matchCard(m, { noDate: true, kicker: `${isLive(m) ? '<strong style="color:var(--ink)">Voting now</strong> · ' : ''}${d(m.date)}${m.note ? ' · ' + esc(m.note) : ''}` })}</div>`).join('')}${(sl || []).map((x) => slotCard(yr, x)).join('')}</div>`;
+  const grid = (l, sl) => `<div class="sgrid">${[...l.map((m) => ({ m, date: m.date })), ...(sl || []).map((x) => ({ x, date: x.date }))].sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999')).map(({ m, x }) => x ? slotCard(yr, x) : `<div class="sitem${isLive(m) ? ' live' : ''}">${matchCard(m, { noDate: true, kicker: `${isLive(m) ? '<strong style="color:var(--ink)">Voting now</strong> · ' : ''}${d(m.date)}${m.note ? ' · ' + esc(m.note) : ''}` })}</div>`).join('')}</div>`;
   const rounds = ROUNDS.filter((r) => r !== 'PI' && (by(r).length || slotsOf(r).length));
   const pi = by('PI');
   const jump = `<div class="pills sjump" role="group" aria-label="Jump to round">${rounds.map((r) => `<button class="pill" type="button" onclick="document.getElementById('sch-${r}').scrollIntoView({behavior:'smooth',block:'start'})">${ROUND_NAME[r]}</button>`).join('')}</div>`;
