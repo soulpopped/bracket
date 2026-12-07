@@ -34,5 +34,13 @@
    "Matt": "Joe Jackson",
    "Tom": "Tom Waits"
   }
+ },
+ "4|2026-12-03": {
+  "voters": {
+   "Bob": "Neil Young",
+   "Joey": "Neil Young",
+   "Matt": "Neil Young",
+   "Tom": "Neil Young"
+  }
  }
 }
