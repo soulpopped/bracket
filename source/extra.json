@@ -103,7 +103,7 @@
      },
      {
       "seed": 8,
-      "name": "Lee Scratch Perry",
+      "name": "Lee \"Scratch\" Perry",
       "emoji": "彡"
      },
      {
@@ -394,7 +394,9 @@
    "Camper Van": "Camper Van Beethoven",
    "Tribe Called Quest": "A Tribe Called Quest"
   },
-  "4": {}
+  "4": {
+   "Lee Scratch Perry": "Lee \"Scratch\" Perry"
+  }
  },
  "slashNames": [
   "AC/DC"
@@ -590,7 +592,8 @@
   "Bowie": "David Bowie",
   "Chris Knox / Tall Dwarfs": "Tall Dwarfs",
   "REM": "R.E.M.",
-  "Talk Talk (revived)": "Talk Talk"
+  "Talk Talk (revived)": "Talk Talk",
+  "Lee Scratch Perry": "Lee \"Scratch\" Perry"
  },
  "draftFix": {
   "4|Frank Zappa": {
