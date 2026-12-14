@@ -50,5 +50,13 @@
    "Matt": "Michael Jackson",
    "Tom": "Michael Jackson"
   }
+ },
+ "4|2026-12-10": {
+  "voters": {
+   "Bob": "Lee \"Scratch\" Perry",
+   "Joey": "Lee \"Scratch\" Perry",
+   "Matt": "Fountains of Wayne",
+   "Tom": "Lee \"Scratch\" Perry"
+  }
  }
 }
