@@ -58,5 +58,17 @@
    "Matt": "Fountains of Wayne",
    "Tom": "Lee \"Scratch\" Perry"
   }
+ },
+ "4|2026-12-14": {
+  "voters": {
+   "Bob": "Sepultura",
+   "Joey": "Courtney Barnett",
+   "Matt": "Sepultura",
+   "Tom": "Courtney Barnett"
+  },
+  "tiebreak": {
+   "Courtney Barnett": 7.325,
+   "Sepultura": 7.1
+  }
  }
 }
