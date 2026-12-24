@@ -364,7 +364,7 @@ function pageHome() {
   const recent = cur.matches.filter(decided).slice(-5).reverse();
   const played = cur.matches.filter((m) => decided(m) && !(m.game > 1)).length;
   const total = 63 + cur.matches.filter((m) => m.round === 'PI' && !(m.game > 1)).length;
-  const roundNow = (upcoming[0] || pending[0] || recent[0] || {}).round;
+  const roundNow = (pending[0] || upcoming[0] || recent[0] || {}).round;
   const week = upcoming.slice(0, 2);
   const later = upcoming.slice(2, 8);
   const alive = DATA.people.map((P) => ({ P, n: Object.values(IDX.artists).filter((A) => A.years[cur.n] && A.years[cur.n].owner === P.name && A.years[cur.n].alive).length }));
