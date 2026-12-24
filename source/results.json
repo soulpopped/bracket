@@ -78,5 +78,17 @@
    "Matt": "Lungfish",
    "Tom": "Al Green"
   }
+ },
+ "4|2026-12-21": {
+  "voters": {
+   "Joey": "George Michael",
+   "Matt": "George Michael",
+   "Bob": "Brockhampton",
+   "Tom": "Brockhampton"
+  },
+  "tiebreak": {
+   "Brockhampton": 7.2,
+   "George Michael": 7.025
+  }
  }
 }
