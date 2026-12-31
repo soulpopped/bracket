@@ -98,5 +98,13 @@
    "Bob": "Marvin Gaye",
    "Tom": "Marvin Gaye"
   }
+ },
+ "4|2026-12-28": {
+  "voters": {
+   "Joey": "Fleetwood Mac",
+   "Matt": "Fleetwood Mac",
+   "Bob": "Fleetwood Mac",
+   "Tom": "Husker Dü"
+  }
  }
 }
